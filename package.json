@@ -31,8 +31,8 @@
 		"dist"
 	],
 	"scripts": {
-		"build": "bun run build:esm && bun run build:cjs && bun run build:types",
-		"build:esm": "bun build ./src/index.ts --outfile ./dist/index.mjs --format esm --target node && bun build ./src/zod.ts --outfile ./dist/zod.mjs --format esm --target node --external '@storepass/money' --external zod",
+		"build": "bun run build:cjs && bun run build:esm && bun run build:types",
+		"build:esm": "bun run scripts/build-esm-wrappers.ts",
 		"build:cjs": "bun build ./src/index.ts --outfile ./dist/index.cjs --format cjs --target node && bun build ./src/zod.ts --outfile ./dist/zod.cjs --format cjs --target node --external '@storepass/money' --external zod",
 		"build:types": "tsc -p tsconfig.build.json",
 		"test": "bun test",
